@@ -1,8 +1,14 @@
 import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
-import { User } from './user';
+import { User, UserApiData, UserWriteData } from './user';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
+
+interface UserData {
+  id: number;
+  name: string;
+  phone: string;
+}
 
 @Component({
   selector: 'app-root',
@@ -14,12 +20,12 @@ export class App implements OnInit {
   protected readonly title = signal('testang');
   userService = inject(User);
   changeDetector = inject(ChangeDetectorRef);
-  searchControl = new FormControl(null);
-  userData: any = [];
+  searchControl = new FormControl<string | null>(null);
+  userData: UserData[] = [];
   selectedUserId: number | null = null;
   userForm = new FormGroup({
-    name: new FormControl(''),
-    phone: new FormControl(''),
+    name: new FormControl('', { nonNullable: true }),
+    phone: new FormControl('', { nonNullable: true }),
   });
   ngOnInit(): void {
     this.searchControl.valueChanges
@@ -35,7 +41,6 @@ export class App implements OnInit {
         }),
       )
       .subscribe((value: any) => {
-        console.log(value.users);
         this.userData = value.users.map((val: any) => {
           const data = { id: val.id, name: val.firstName, phone: val.phone };
           return data;
@@ -45,19 +50,16 @@ export class App implements OnInit {
     this.getUsers();
   }
 
-  deleteUser(user: any) {
-    console.log(user, 'user deleted');
-    this.userService.deleteUser(user.id).subscribe((res: any) => {
-      console.log(res, 'responses deleted');
+  deleteUser(user: UserData) {
+    this.userService.deleteUser(user.id).subscribe((res) => {
       if (res) {
-        this.userData = this.userData.filter((val: any) => val.id !== user.id);
+        this.userData = this.userData.filter((value) => value.id !== user.id);
         this.changeDetector.markForCheck();
-        console.log(this.userData, 'usedata');
       }
     });
   }
 
-  updateUser(userdata: any) {
+  updateUser(userdata: UserData) {
     this.selectedUserId = userdata.id;
     this.userForm.setValue({
       name: userdata.name,
@@ -73,25 +75,24 @@ export class App implements OnInit {
 
   getUsers() {
     this.userService.getUsers().subscribe((data: any) => {
-      console.log(data.users);
       this.userData = data.users.map((val: any) => {
         const data = { id: val.id, name: val.firstName, phone: val.phone };
         return data;
       });
       this.changeDetector.markForCheck();
-      console.log(this.userData);
     });
   }
 
   submit() {
-    const data = {
-      firstName: this.userForm.value.name,
-      phone: this.userForm.value.phone,
+    const formValue = this.userForm.getRawValue();
+    const data: UserWriteData = {
+      firstName: formValue.name,
+      phone: formValue.phone,
     };
 
     if (this.selectedUserId !== null) {
-      this.userService.updateUser(this.selectedUserId, data).subscribe((res: any) => {
-        this.userData = this.userData.map((user: any) => {
+      this.userService.updateUser(this.selectedUserId, data).subscribe((res) => {
+        this.userData = this.userData.map((user) => {
           if (user.id === this.selectedUserId) {
             return {
               id: user.id,
@@ -108,7 +109,7 @@ export class App implements OnInit {
         this.changeDetector.markForCheck();
       });
     } else {
-      this.userService.addUser(data).subscribe((res: any) => {
+      this.userService.addUser(data).subscribe((res) => {
         this.userData.push({
           id: res.id,
           name: res.firstName,
