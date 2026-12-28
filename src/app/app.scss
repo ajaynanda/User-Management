@@ -1,33 +1,29 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: #f4f6f8;
-  color: #1f2933;
+  background: #f5f5f5;
   font-family: Arial, sans-serif;
 }
 
 .page {
-  width: min(900px, calc(100% - 32px));
+  max-width: 900px;
   margin: 0 auto;
-  padding: 32px 0;
+  padding: 20px;
 }
 
 h1 {
-  margin: 0 0 24px;
-  font-size: 28px;
+  margin-bottom: 20px;
 }
 
 h2 {
-  margin: 0 0 18px;
-  font-size: 20px;
+  margin-top: 0;
 }
 
 .card {
   margin-bottom: 20px;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid #dbe1e8;
-  border-radius: 8px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #ddd;
 }
 
 .search-section {
@@ -36,52 +32,39 @@ h2 {
   gap: 8px;
 }
 
-label {
-  font-weight: 600;
-}
-
-input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid #bcc6d1;
-  border-radius: 5px;
-  font-size: 16px;
-}
-
-input:focus {
-  border-color: #2563eb;
-  outline: 2px solid #bfdbfe;
-}
-
 .user-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 16px;
+  display: flex;
+  gap: 15px;
   align-items: end;
 }
 
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
+  flex: 1;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #bbb;
 }
 
 button {
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 5px;
+  padding: 8px 12px;
+  border: 1px solid #bbb;
+  background: white;
   cursor: pointer;
-  font-size: 14px;
 }
 
 .primary-button {
-  background: #2563eb;
-  color: #ffffff;
-}
-
-.table-wrapper {
-  overflow-x: auto;
+  background: #1976d2;
+  border-color: #1976d2;
+  color: white;
 }
 
 table {
@@ -91,14 +74,13 @@ table {
 
 th,
 td {
-  padding: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 10px;
+  border: 1px solid #ddd;
   text-align: left;
 }
 
 th {
-  background: #f8fafc;
-  font-weight: 600;
+  background: #eee;
 }
 
 .actions {
@@ -106,36 +88,17 @@ th {
   gap: 8px;
 }
 
-.edit-button {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
 .delete-button {
-  background: #fee2e2;
-  color: #b91c1c;
+  color: #b00020;
 }
 
 .empty-message {
-  margin: 0;
-  color: #64748b;
+  color: #666;
 }
 
-@media (max-width: 700px) {
-  .page {
-    width: min(100% - 24px, 900px);
-    padding: 20px 0;
-  }
-
-  .card {
-    padding: 18px;
-  }
-
+@media (max-width: 600px) {
   .user-form {
-    grid-template-columns: 1fr;
-  }
-
-  .primary-button {
-    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
