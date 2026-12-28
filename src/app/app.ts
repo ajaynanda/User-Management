@@ -65,6 +65,12 @@ export class App implements OnInit {
     });
   }
 
+  clearForm() {
+    this.selectedUserId = null;
+    this.userForm.reset();
+    this.changeDetector.markForCheck();
+  }
+
   getUsers() {
     this.userService.getUsers().subscribe((data: any) => {
       console.log(data.users);

@@ -21,6 +21,10 @@
       <button type="submit" class="primary-button">
         {{ selectedUserId === null ? 'Add user' : 'Update user' }}
       </button>
+
+      @if (selectedUserId !== null) {
+        <button type="button" (click)="clearForm()">Clear</button>
+      }
     </form>
   </section>
 
