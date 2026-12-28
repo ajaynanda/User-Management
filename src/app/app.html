@@ -32,18 +32,25 @@
         <table>
           <thead>
             <tr>
+              <th>Sl.no</th>
               <th>Name</th>
               <th>Phone</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            @for (value of userData; track value.id) {
+            @for (value of userData; track value.id; let i = $index) {
               <tr>
+                <td>{{ i + 1 }}</td>
                 <td>{{ value.name }}</td>
                 <td>{{ value.phone }}</td>
                 <td class="actions">
-                  <button type="button" class="edit-button" (click)="updateUser(value)">
+                  <button
+                    type="button"
+                    style="color: green"
+                    class="edit-button"
+                    (click)="updateUser(value)"
+                  >
                     Update
                   </button>
                   <button type="button" class="delete-button" (click)="deleteUser(value)">
